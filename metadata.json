@@ -1,0 +1,6 @@
+{
+  "name": "DFC Gym",
+  "description": "Neighbourhood strength and conditioning gym featuring live class schedules, trainer bios, membership signup with tokenized billing, and a member portal for monthly billing and workout progress tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

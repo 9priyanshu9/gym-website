@@ -1,0 +1,384 @@
+{
+  "entities": {
+    "MemberProfile": {
+      "title": "MemberProfile",
+      "description": "Private member account, active membership plan, billing cycle, and PCI-safe tokenized payment method metadata.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "emergencyContact": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "planId": {
+          "type": "string",
+          "enum": ["open-floor", "all-access", "coached-unlimited"]
+        },
+        "billingCadence": {
+          "type": "string",
+          "enum": ["monthly", "annual"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "paused", "cancelled"]
+        },
+        "nextBillingDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "paymentCardBrand": {
+          "type": "string",
+          "enum": ["Visa", "Mastercard", "Amex", "Discover", "None"]
+        },
+        "paymentCardLast4": {
+          "type": "string",
+          "maxLength": 4,
+          "pattern": "^([0-9]{4})?$"
+        },
+        "paymentCardExp": {
+          "type": "string",
+          "maxLength": 7,
+          "pattern": "^((0[1-9]|1[0-2])/[0-9]{2,4})?$"
+        },
+        "paymentTokenId": {
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]*$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "fullName",
+        "email",
+        "planId",
+        "billingCadence",
+        "status",
+        "nextBillingDate",
+        "paymentCardBrand",
+        "paymentCardLast4",
+        "paymentCardExp",
+        "paymentTokenId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BillingInvoice": {
+      "title": "BillingInvoice",
+      "description": "Immutable monthly or annual membership invoice record with tokenized card summary.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "receiptNumber": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 40,
+          "pattern": "^DFC-[A-Z0-9\\-]+$"
+        },
+        "planId": {
+          "type": "string",
+          "enum": ["open-floor", "all-access", "coached-unlimited"]
+        },
+        "planName": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 60
+        },
+        "billingCadence": {
+          "type": "string",
+          "enum": ["monthly", "annual"]
+        },
+        "amountCents": {
+          "type": "integer"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["paid", "pending", "refunded"]
+        },
+        "cardBrand": {
+          "type": "string",
+          "enum": ["Visa", "Mastercard", "Amex", "Discover"]
+        },
+        "cardLast4": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 4,
+          "pattern": "^[0-9]{4}$"
+        },
+        "billingPeriod": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "receiptNumber",
+        "planId",
+        "planName",
+        "billingCadence",
+        "amountCents",
+        "status",
+        "cardBrand",
+        "cardLast4",
+        "billingPeriod",
+        "createdAt"
+      ]
+    },
+    "WorkoutLog": {
+      "title": "WorkoutLog",
+      "description": "Member training session and strength lift record for progress tracking.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "exercise": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "category": {
+          "type": "string",
+          "enum": ["strength", "conditioning", "mobility", "boxing"]
+        },
+        "weightLbs": {
+          "type": "number"
+        },
+        "reps": {
+          "type": "integer"
+        },
+        "sets": {
+          "type": "integer"
+        },
+        "durationMinutes": {
+          "type": "integer"
+        },
+        "rpe": {
+          "type": "number"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "loggedDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "exercise",
+        "category",
+        "weightLbs",
+        "reps",
+        "sets",
+        "durationMinutes",
+        "rpe",
+        "notes",
+        "loggedDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ClassBooking": {
+      "title": "ClassBooking",
+      "description": "Member reservation for a scheduled DFC Gym group class.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "classId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "className": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "coachName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "dayOfWeek": {
+          "type": "string",
+          "enum": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+        },
+        "startTime": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 20
+        },
+        "sessionDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["confirmed", "cancelled"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "classId",
+        "className",
+        "coachName",
+        "dayOfWeek",
+        "startTime",
+        "sessionDate",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MemberInquiry": {
+      "title": "MemberInquiry",
+      "description": "Signed-in member inquiry for 1-on-1 personal training intro or facility feedback.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "inquiryType": {
+          "type": "string",
+          "enum": ["pt-intro", "guest-pass", "general"]
+        },
+        "trainerId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "preferredTime": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "message": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "inquiryType",
+        "trainerId",
+        "preferredTime",
+        "message",
+        "createdAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted server-provisioned admin role lookup document.",
+      "type": "object",
+      "properties": {
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["grantedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/MemberProfile" },
+      "description": "Private member account profile, plan settings, and tokenized payment summary."
+    },
+    "/users/{userId}/invoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/BillingInvoice" },
+      "description": "Member monthly and annual billing receipts."
+    },
+    "/users/{userId}/workouts/{workoutId}": {
+      "schema": { "$ref": "#/entities/WorkoutLog" },
+      "description": "Member strength and conditioning workout logs for progress tracking."
+    },
+    "/users/{userId}/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/ClassBooking" },
+      "description": "Member class reservations linked to the weekly timetable."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/MemberInquiry" },
+      "description": "Authenticated personal training intro and facility inquiries."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Read-only admin registry used for RBAC verification."
+    }
+  }
+}
